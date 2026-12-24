@@ -1,0 +1,22 @@
+{
+  "name": "grove-crm",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Grove CRM — a cozy gamified relationship garden backed by Notion",
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "build": "vite build",
+    "start": "NODE_ENV=production node server/index.mjs",
+    "setup:notion": "node scripts/setup-notion.mjs",
+    "measure:fps": "node scripts/measure-fps.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}
