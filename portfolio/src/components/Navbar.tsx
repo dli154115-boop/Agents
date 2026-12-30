@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { ClipboardList, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import {
-  getLogisticsChecklist,
   portfolioData,
   TOWER_LEVELS,
   type TowerLevelId,
@@ -10,22 +9,16 @@ import {
 interface NavbarProps {
   elevationMeters: number;
   activeLevelId: TowerLevelId;
-  onOpenChecklist: () => void;
 }
 
-export function Navbar({
-  elevationMeters,
-  activeLevelId,
-  onOpenChecklist,
-}: NavbarProps) {
+export function Navbar({ elevationMeters, activeLevelId }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const remainingCount = getLogisticsChecklist().filter((t) => !t.done).length;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/15 bg-[#0C1528]/68 text-white backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/15 bg-[#0C1528]/72 text-white backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
-          href="#base"
+          href="#roots"
           className="group flex items-center gap-3 focus:outline-none"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-200/30 bg-white/10 font-serif text-base italic text-amber-100 transition-transform group-hover:scale-105">
@@ -33,7 +26,7 @@ export function Navbar({
           </span>
           <div className="flex items-center gap-2.5">
             <span className="text-sm font-semibold tracking-tight text-white">
-              {portfolioData.hero.name}
+              {portfolioData.site.name}
             </span>
             <span className="hidden rounded-full border border-white/15 bg-white/8 px-2.5 py-0.5 font-mono text-[11px] tabular-nums text-amber-200 sm:inline-block">
               {elevationMeters}m / 553m
@@ -48,7 +41,7 @@ export function Navbar({
               <a
                 key={level.id}
                 href={`#${level.id}`}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                   isActive
                     ? "bg-white text-[#0C1528]"
                     : "text-white/80 hover:bg-white/10 hover:text-white"
@@ -60,32 +53,15 @@ export function Navbar({
           })}
         </nav>
 
-        <div className="flex items-center gap-2 lg:hidden">
-          {portfolioData.showDraftChecklist && (
-            <button
-              type="button"
-              onClick={onOpenChecklist}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-2.5 py-1.5 text-[11px] font-medium text-amber-100 hover:bg-white/15"
-              aria-label="Open logistics checklist"
-            >
-              <ClipboardList className="h-3.5 w-3.5 text-amber-200" />
-              <span className="font-mono">{remainingCount}</span>
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-white md:hidden"
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? (
-              <X className="h-4 w-4" />
-            ) : (
-              <Menu className="h-4 w-4" />
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-white md:hidden"
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </div>
 
       {mobileOpen && (

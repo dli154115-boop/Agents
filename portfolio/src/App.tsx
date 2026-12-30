@@ -1,32 +1,47 @@
 import { useState } from "react";
 import { AtmosphericSky } from "./components/AtmosphericSky";
-import { DraftChecklistDrawer } from "./components/DraftChecklistDrawer";
 import { ElevationMeter } from "./components/ElevationMeter";
-import { LevelAntennaContact } from "./components/LevelAntennaContact";
-import { LevelBase } from "./components/LevelBase";
-import { LevelDeck360 } from "./components/LevelDeck360";
-import { LevelGlassFloor } from "./components/LevelGlassFloor";
-import { LevelShaft } from "./components/LevelShaft";
+import { ElevatorDoors } from "./components/ElevatorDoors";
+import { FloorBadminton } from "./components/FloorBadminton";
+import { FloorHowIThink } from "./components/FloorHowIThink";
+import { FloorRoots } from "./components/FloorRoots";
+import { FloorSayHi } from "./components/FloorSayHi";
+import { FloorWork } from "./components/FloorWork";
+import { FloorWhoIAm } from "./components/FloorWhoIAm";
 import { Navbar } from "./components/Navbar";
+import type { DeckMood } from "./data/portfolio";
 import {
   useAscentProgress,
   useRevealOnScroll,
 } from "./hooks/useAscentProgress";
 
 export default function App() {
-  const { progress, elevationMeters, activeLevelId } = useAscentProgress();
-  const [checklistOpen, setChecklistOpen] = useState(false);
+  const {
+    progress,
+    elevationMeters,
+    activeLevelId,
+    sectionProgress,
+    reducedMotion,
+    isMobile,
+  } = useAscentProgress();
+  const [deckMood, setDeckMood] = useState<DeckMood>("energy");
+
   useRevealOnScroll();
 
   return (
     <div className="relative min-h-screen">
-      <AtmosphericSky elevationMeters={elevationMeters} progress={progress} />
+      <ElevatorDoors reducedMotion={reducedMotion} />
 
-      <Navbar
+      <AtmosphericSky
         elevationMeters={elevationMeters}
-        activeLevelId={activeLevelId}
-        onOpenChecklist={() => setChecklistOpen(true)}
+        progress={progress}
+        deckMood={deckMood}
+        finaleProgress={sectionProgress["say-hi"]}
+        reducedMotion={reducedMotion}
+        isMobile={isMobile}
       />
+
+      <Navbar elevationMeters={elevationMeters} activeLevelId={activeLevelId} />
 
       <ElevationMeter
         elevationMeters={elevationMeters}
@@ -34,17 +49,25 @@ export default function App() {
       />
 
       <main className="relative z-10">
-        <LevelBase />
-        <LevelShaft />
-        <LevelGlassFloor />
-        <LevelDeck360 />
-        <LevelAntennaContact />
+        <FloorRoots
+          sectionProgress={sectionProgress.roots}
+          reducedMotion={reducedMotion}
+        />
+        <FloorBadminton
+          sectionProgress={sectionProgress.badminton}
+          reducedMotion={reducedMotion}
+        />
+        <FloorWork />
+        <FloorHowIThink
+          sectionProgress={sectionProgress["how-i-think"]}
+          reducedMotion={reducedMotion}
+        />
+        <FloorWhoIAm mood={deckMood} onMoodChange={setDeckMood} />
+        <FloorSayHi
+          finaleProgress={sectionProgress["say-hi"]}
+          reducedMotion={reducedMotion}
+        />
       </main>
-
-      <DraftChecklistDrawer
-        open={checklistOpen}
-        onOpenChange={setChecklistOpen}
-      />
     </div>
   );
 }
